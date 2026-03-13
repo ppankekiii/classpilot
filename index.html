@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClassPilot 2.0</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="app">
+    <!-- Top Fixed Buttons -->
+    <div class="top-buttons">
+        <button onclick="showView('timetable')">View Timetable</button>
+        <button onclick="showView('assignments')">Assignments</button>
+        <button onclick="showView('quizzes')">Quizzes</button>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content">
+        <!-- Timetable -->
+        <div id="timetable" class="view">
+            <h2>Weekly Timetable</h2>
+            <div id="timetable-list"></div>
+        </div>
+
+        <!-- Assignments -->
+        <div id="assignments" class="view">
+            <h2>Assignments</h2>
+            <div id="assignments-list"></div>
+        </div>
+
+        <!-- Quizzes -->
+        <div id="quizzes" class="view">
+            <h2>Quizzes</h2>
+            <div id="quizzes-list"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Task Modal -->
+<div id="task-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3>Add Task</h3>
+        <form id="task-form">
+            <label>Task Type:</label>
+            <select id="task-type" required>
+                <option value="assignment">Assignment</option>
+                <option value="quiz">Quiz</option>
+            </select>
+            <label>Title:</label>
+            <input type="text" id="task-title" required>
+            <label>Date:</label>
+            <input type="date" id="task-date" required>
+            <label>Time:</label>
+            <input type="time" id="task-time" required>
+            <label>Details:</label>
+            <textarea id="task-details"></textarea>
+            <button type="submit">Add Task</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
